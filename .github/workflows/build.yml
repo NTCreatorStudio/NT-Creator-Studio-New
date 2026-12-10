@@ -27,14 +27,19 @@ jobs:
           channel: stable
 
       - name: Generate Android project files
-        run: flutter create --platforms=android --project-name nt_creator_studio .
+        run: flutter create --platforms=android --project-name nt_creator_studio .  
       - name: Set Android compile SDK
         run: |
           if [ -f android/app/build.gradle.kts ]; then
-            sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle.kts
-          elif [ -f android/app/build.gradle ]; then
-            sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 36/' android/app/build.gradle
+            sed -i 's/flutter.compileSdkVersion/36/g' android/app/build.gradle.kts
           fi
+          if [ -f android/app/build.gradle ]; then
+            sed -i 's/flutter.compileSdkVersion/36/g' android/app/build.gradle
+            sed -i 's/compileSdkVersion 34/compileSdkVersion 36/g' android/app/build.gradle
+          fi
+          echo "Checking compile SDK:"
+          grep -n "compileSdk" android/app/build.gradle* || true
+
       - name: Install dependencies
         run: flutter pub get
 
