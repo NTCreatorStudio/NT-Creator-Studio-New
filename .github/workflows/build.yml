@@ -35,7 +35,7 @@ jobs:
           fi
           if [ -f android/app/build.gradle ]; then
             sed -i 's/flutter.compileSdkVersion/36/g' android/app/build.gradle
-            sed -i 's/compileSdkVersion 34/compileSdkVersion 36/g' android/app/build.gradle
+            sed -i 's/compileSdkVersion 36/compileSdkVersion 36/g' android/app/build.gradle
           fi
           echo "Checking compile SDK:"
           grep -n "compileSdk" android/app/build.gradle* || true
